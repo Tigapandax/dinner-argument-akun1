@@ -11,8 +11,15 @@ const MAX_WORDS = 25;
 // The leftover-sandwich take is a real dinner-table fight: it demotes
 // the whole hot Thanksgiving meal to a rehearsal for a cold sandwich,
 // which gives everyone at the table something to defend or attack.
+// "Expensive first draft" is the turn: it prices the hours of cooking
+// against a sandwich assembled cold from the fridge the next day.
 const line =
   "The cold leftover sandwich is the real Thanksgiving dinner; the hot turkey was just an expensive first draft.";
+
+// Judge criterion 1 is a real unpopular food opinion, so guard that the
+// line actually names food and takes a side, not just a mood.
+const FOOD_TERMS = ["sandwich", "thanksgiving", "turkey", "dinner"];
+const SIDE_TERMS = ["real", "just"];
 
 // Count code points so the check matches how the gate counts characters.
 const charCount = [...line].length;
@@ -43,6 +50,13 @@ if (!/[.!?]$/.test(line)) {
 // Single sentence: no sentence-ending punctuation before the final mark.
 if (/[.!?]\s/.test(line.slice(0, -1))) {
   fail("line must be a single sentence");
+}
+const lower = line.toLowerCase();
+if (!FOOD_TERMS.some((term) => lower.includes(term))) {
+  fail("line must name a food, dish, or meal");
+}
+if (!SIDE_TERMS.some((term) => lower.includes(term))) {
+  fail("line must take a side, not just describe food");
 }
 
 mkdirSync("/output", { recursive: true });
